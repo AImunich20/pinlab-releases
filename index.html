@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pin Lab: สั่งขา Arduino โดยไม่ต้องเขียนโค้ด</title>
+<meta name="description" content="แผงควบคุมขา Arduino ใน Arduino IDE 2 สั่งขา ดูกราฟ บันทึก CSV สำหรับ Mac และ Windows">
+<link rel="icon" href="icon.svg">
+<style>
+  :root { --bg: #12191c; --ink: #eef3f3; --muted: #a3b1b4; --line: #2c393d; --teal: #54b3ba; --gold: #f3c45b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); background: var(--bg); font: 17px/1.65 -apple-system, "Segoe UI", "Sukhumvit Set", "Leelawadee UI", Thonburi, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 0 16px 64px; }
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+  .brand { display: flex; gap: 10px; align-items: center; font-weight: 700; }
+  nav button { font: inherit; font-size: 15px; color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 6px; padding: 6px 14px; cursor: pointer; }
+  h1 { font-size: clamp(32px, 6vw, 54px); line-height: 1.25; margin: 40px 0 12px; max-width: 17em; text-wrap: balance; }
+  .lead { color: var(--muted); font-size: 19px; max-width: 38em; margin: 0 0 24px; }
+  .cta { display: inline-block; padding: 13px 26px; border-radius: 6px; background: var(--gold); color: #1c1503; font-weight: 700; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--teal); outline-offset: 3px; }
+  a { color: var(--teal); }
+  .small { color: var(--muted); font-size: 15px; }
+  img.shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; margin: 36px 0; }
+  h2 { font-size: 26px; margin: 48px 0 12px; }
+  li { margin: 8px 0; max-width: 44em; }
+  .note { border: 1px solid var(--gold); border-radius: 8px; padding: 14px 18px; max-width: 48em; }
+  footer { margin-top: 56px; padding-top: 20px; border-top: 1px solid var(--line); }
+  html[lang="th"] [data-l="en"], html[lang="en"] [data-l="th"] { display: none; }
+</style>
+</head>
+<body>
+<main>
+  <nav><div class="brand"><img src="icon.svg" width="32" height="32" alt="">Pin Lab</div>
+    <button id="lang" type="button">English</button></nav>
+
+  <div data-l="th">
+    <h1>สั่งขา Arduino ได้เลย ไม่ต้องเขียนโค้ด</h1>
+    <p class="lead">แผงควบคุมใน Arduino IDE 2 ตัวจริง แตะขาบนรูปบอร์ดเพื่อเปิด ปิด ปรับ PWM หรือดูกราฟค่าที่อ่านได้</p>
+    <a class="cta" href="https://github.com/AImunich20/pinlab-releases/releases/latest/download/PinLab.zip">ดาวน์โหลด Pin Lab</a>
+    <p class="small">ฟรี · Mac และ Windows · ต้องมี <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a> · <a href="https://github.com/AImunich20/pinlab-releases/releases">ทุกเวอร์ชัน</a></p>
+  </div>
+  <div data-l="en">
+    <h1>Control Arduino pins without writing a sketch</h1>
+    <p class="lead">A control panel inside the real Arduino IDE 2. Click a pin on the board to switch it, set PWM or plot its readings. The interface is in Thai.</p>
+    <a class="cta" href="https://github.com/AImunich20/pinlab-releases/releases/latest/download/PinLab.zip">Download Pin Lab</a>
+    <p class="small">Free · Mac and Windows · needs <a href="https://www.arduino.cc/en/software">Arduino IDE 2</a> · <a href="https://github.com/AImunich20/pinlab-releases/releases">All versions</a></p>
+  </div>
+
+  <img class="shot" src="images/stream.png" width="1600" height="1001" alt="Pin Lab: Arduino Uno, PWM, live plot">
+
+  <div data-l="th">
+    <p class="note">ทดสอบกับชิปจำลองและบอร์ดจำลองบน Mac แล้ว ยังไม่ได้ทดสอบกับบอร์ดจริงหรือบน Windows ครั้งแรกให้ลองกับไฟ LED ก่อนต่ออุปกรณ์อื่น</p>
+    <h2>ทำอะไรได้</h2>
+    <ul>
+      <li>ตั้งโหมดขา เปิด/ปิด และปรับ PWM</li>
+      <li>อ่านค่าต่อเนื่อง ดูกราฟสด และบันทึก CSV</li>
+      <li>ตั้งกฎที่บอร์ดทำเอง เช่น ถ้า A0 เกิน 500 ให้เปิด D6</li>
+      <li>ขาออกปิดเองใน 2 วินาที เมื่อโปรแกรมปิด ค้าง หรือสายหลุด</li>
+      <li>อัปเดตในตัว รับเฉพาะไฟล์ที่ลายเซ็นถูกต้อง</li>
+    </ul>
+    <h2>ติดตั้ง</h2>
+    <ol>
+      <li>แตกไฟล์ <b>PinLab.zip</b> ทั้งหมด</li>
+      <li>เปิด <b>install-mac.command</b> หรือ <b>install-windows.bat</b></li>
+      <li>เปิด Arduino IDE ใหม่ แล้วกด <b>Pin Lab</b> ที่แถบล่าง</li>
+      <li>ถ้าใช้บอร์ดจริง กด <b>ติดตั้งเฟิร์มแวร์</b> ครั้งเดียว โปรแกรมเดิมบนบอร์ดจะถูกเขียนทับ</li>
+    </ol>
+    <p class="small">ถ้า macOS ไม่ยอมเปิด: System Settings → Privacy &amp; Security → Open Anyway · ถ้า Windows เตือน: More info → Run anyway</p>
+  </div>
+  <div data-l="en">
+    <p class="note">Tested on Mac with an emulated chip and simulated boards. Not yet tested on physical boards or on Windows. Try an LED first.</p>
+    <h2>What it does</h2>
+    <ul>
+      <li>Set pin modes, switch outputs and adjust PWM</li>
+      <li>Read continuously, plot live and save CSV</li>
+      <li>Run rules on the board, such as turning on D6 when A0 passes 500</li>
+      <li>Switch outputs off within 2 seconds if the program closes, hangs or loses the cable</li>
+      <li>Update itself, accepting only correctly signed files</li>
+    </ul>
+    <h2>Install</h2>
+    <ol>
+      <li>Extract all of <b>PinLab.zip</b>.</li>
+      <li>Open <b>install-mac.command</b> or <b>install-windows.bat</b>.</li>
+      <li>Restart Arduino IDE and click <b>Pin Lab</b> in the status bar.</li>
+      <li>For a real board, install the firmware once from the panel. This replaces the sketch on the board.</li>
+    </ol>
+    <p class="small">If macOS blocks it: System Settings → Privacy &amp; Security → Open Anyway. If Windows warns: More info → Run anyway.</p>
+  </div>
+  <footer class="small"><a href="https://github.com/AImunich20/pinlab-releases">GitHub</a></footer>
+</main>
+<script>
+  const b = document.getElementById('lang'), root = document.documentElement;
+  const set = (l) => { root.lang = l; b.textContent = l === 'th' ? 'English' : 'ไทย'; b.lang = l === 'th' ? 'en' : 'th'; };
+  b.onclick = () => { set(root.lang === 'th' ? 'en' : 'th'); try { localStorage.setItem('lang', root.lang); } catch {} };
+  let l; try { l = localStorage.getItem('lang'); } catch {}
+  set(l || ((navigator.language || 'th').startsWith('th') ? 'th' : 'en'));
+</script>
+</body>
+</html>
